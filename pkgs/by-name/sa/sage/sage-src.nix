@@ -66,6 +66,10 @@ stdenv.mkDerivation rec {
       url = "https://github.com/sagemath/sage/commit/3a5904d43f552bf63ed1eed9154f87b1f0de53fb.patch?full_index=1";
       hash = "sha256-rp+9d8Y6kifWzufE07GWU68txPn//w7uMn4LcpITaBs=";
     })
+
+    # fix wrong computation in correlation_immunity function
+    # rebased version from https://github.com/sagemath/sage/pull/37183, unpatched since 2024
+    ./patches/fix-correlation-immunity.patch
   ];
 
   # Patches needed because of package updates. We could just pin the versions of
